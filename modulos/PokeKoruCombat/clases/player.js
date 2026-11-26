@@ -65,9 +65,9 @@ const fs = require('fs');
 	 * Funcion que añade la experiencia al jugador, y luego guarda sus datos
 	 * @param {*} amount 
 	 */
-	gainExperienece(player){
-		var amount = 10*(1.1**(player.level-1))
-		this.exp += Math.round(amount);
+	gainExperienece(player, persist = true){
+		const amount = Math.round(10 * (1.1 ** (player.level - 1)));
+		this.exp += amount;
 		this.expNivel = Math.round(10*(1.1**(this.level-1)))
 		while(this.exp >= this.expNivel && this.level < 100){
 			this.exp -= this.expNivel
@@ -75,6 +75,7 @@ const fs = require('fs');
 			this.expNivel = Math.round(10*(1.1**(this.level-1)))
 			console.log(`Actual exp: ${this.exp} exp de nivel: ${this.expNivel}`)
 		}
+		if (!persist) return amount;
 		fs.readFile('public/data/players.json', 'utf8' , (err, data) => {
 			if (err) {
 			  console.error(err)
@@ -88,5 +89,6 @@ const fs = require('fs');
 				  });
 			}
 		  })
+		return amount;
 	}
 }

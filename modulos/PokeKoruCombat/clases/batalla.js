@@ -10,10 +10,15 @@ const Evento = require('./../../../scripts/evento')
   */
   module.exports = class Batalla extends Evento{
 
-    constructor(idCreador,idImplicados, app){
+    constructor(idCreador,idImplicados, app, fighters){
 		console.log('[Batalla]: Creamos batalla')
 		super(idCreador,idImplicados)
 		this.turno = 0
+		if (fighters) {
+			this.player1 = fighters.player1
+			this.player2 = fighters.player2
+			return
+		}
 
 		// Leemos el archivo creamos los jugadores y guardamos los datos por si hay posibles creaciones de usuario
 		console.warn('[Batalla]: Leemos archivo')
@@ -79,8 +84,7 @@ const Evento = require('./../../../scripts/evento')
 			var message = this.genAttackMessage(jugadorAtacante,jugadorAtacado,damage)
 			return {siguevivo,message}
 		}else{
-			patata = undefined
-			return {patata,patata}
+			return {}
 		}
 
 	}

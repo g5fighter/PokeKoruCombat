@@ -1,0 +1,303 @@
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("/fonts/PixelifySans.ttf") format("truetype");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: transparent; }
+[hidden] { display: none !important; }
+
+#PokeKoruCombat {
+    --space: clamp(6px, 1.45vmin, 22px);
+    --ui-text: clamp(12px, 2.65vmin, 36px);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    color: #20262f;
+    font: var(--ui-text)/1.12 "Pixelify Sans", monospace;
+}
+
+.arena-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--space);
+    padding: calc(2 * var(--space));
+    min-height: 0;
+}
+
+.fighter {
+    display: contents;
+    min-width: 0;
+    min-height: 0;
+}
+
+.fighter-hud {
+    --experience-left: 14.47%;
+    position: relative;
+    grid-row: 3;
+    grid-column: 2;
+    width: min(100%, 34.3vw);
+    aspect-ratio: 658.236 / 182.273;
+    justify-self: end;
+    margin-right: calc(-2 * var(--space));
+    color: #20262f;
+    container-type: inline-size;
+    z-index: 1;
+}
+.rival .fighter-hud {
+    --experience-left: 3.04%;
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+    margin-right: 0;
+    margin-left: calc(-2 * var(--space));
+}
+.fighter-hud-frame { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+.rival .fighter-hud-frame { transform: scaleX(-1); }
+.fighter-heading {
+    position: absolute;
+    inset: 16% 5.9% auto 14.47%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5em;
+    font-size: clamp(10px, 5.5cqw, 36px);
+}
+.rival .fighter-heading { left: 3.04%; right: 16.14%; }
+.fighter-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fighter-level { white-space: nowrap; }
+.health-line {
+    position: absolute;
+    left: 42.14%;
+    top: 48.02%;
+    width: 54.07%;
+    height: 19.68%;
+    display: flex;
+    align-items: center;
+    gap: 3.2cqw;
+    padding-inline: 1.9cqw 1.5cqw;
+    border-radius: 1.67cqw;
+    background: #484946;
+    color: #f8af00;
+    font-size: 4.5cqw;
+    font-weight: bold;
+}
+.rival .health-line { left: 30.87%; top: 47.5%; }
+
+.meter {
+    position: relative;
+    overflow: hidden;
+}
+.meter.health { flex: 1; height: 60.5%; background: #292a28; }
+.meter.experience {
+    position: absolute;
+    left: var(--experience-left);
+    top: 72.57%;
+    width: 81.73%;
+    height: 27.43%;
+    border: 1.37cqw solid #484848;
+    border-radius: 1.22cqw;
+    background: #f8f6f9;
+    z-index: -1;
+}
+.meter > span { position: absolute; inset: 0 auto 0 0; width: 0; }
+.health-fill, .health-trail { width: 100%; }
+.health-fill {
+    background: linear-gradient(rgb(0 0 0 / 25%) 22%, transparent 22%), #1abc21;
+    transition: width 180ms ease-out, background-color 180ms ease-out;
+}
+.health-trail { background: #ffe357; }
+.health-trail.trailing { transition: width 430ms ease-out 270ms; }
+.experience-fill { background: linear-gradient(rgb(0 0 0 / 27%) 70%, transparent 70%), #4890f8; }
+
+.fighter-scene {
+    --platform-lift: 0px;
+    position: relative;
+    grid-row: 2;
+    grid-column: 1;
+    display: grid;
+    place-items: end center;
+    align-self: stretch;
+    min-height: 0;
+    container-type: size;
+}
+.platform { width: min(100cqw, 230cqh); height: auto; display: block; margin-bottom: var(--platform-lift); }
+.fighter:not(.rival) .fighter-scene { grid-row: 2 / 4; }
+.rival .fighter-scene { --platform-lift: 24cqh; grid-column: 2; }
+.rival .platform { width: min(66cqw, 174cqh); }
+.avatar {
+    position: absolute;
+    bottom: calc(var(--platform-lift) + min(10cqw, 23cqh));
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    place-items: end center;
+    width: min(68cqw, 106cqh);
+    height: min(60cqw, 72cqh);
+    font-size: min(22cqw, 54cqh, 18vmin);
+    line-height: 1;
+}
+.rival .avatar {
+    bottom: calc(var(--platform-lift) + min(6.5cqw, 17cqh));
+    font-size: min(17cqw, 40cqh, 13vmin);
+    height: min(44cqw, 55cqh);
+}
+
+.fighter-sprite { display: block; animation: idle 2.8s ease-in-out infinite; user-select: none; }
+.rival .fighter-sprite { animation-delay: -1.4s; }
+.fighter-sprite.active-fighter { filter: drop-shadow(0 0 .1em #4fb0fa); }
+@keyframes idle { 50% { transform: translateY(-.045em); } }
+
+#PokeKoruCombat[data-phase="charging"] .rival .fighter-sprite {
+    filter: drop-shadow(0 0 .19em #ff813a);
+    animation: koru-charge 650ms ease-in-out infinite alternate;
+}
+@keyframes koru-charge {
+    from { transform: translateX(.04em) scale(.96); }
+    to { transform: translateX(.09em) scale(1.08); }
+}
+
+.draw-marker, .fighter-effect {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: clamp(12px, 4.5vmin, 64px);
+    font-weight: bold;
+    text-shadow: 2px 2px #28213a, -2px -2px #28213a;
+}
+.draw-marker { top: 0; transform: translate(-50%, -22%); color: #ffe46b; }
+#PokeKoruCombat[data-phase="drawing"] .draw-marker { animation: draw-marker 360ms steps(1, end) infinite; }
+#PokeKoruCombat[data-phase="drawing"] .rival .draw-marker { animation-delay: -180ms; }
+#PokeKoruCombat[data-phase="draw"] .draw-winner .draw-marker { opacity: 1; }
+@keyframes draw-marker { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.fighter-effect { top: 12%; color: #fff; font-size: clamp(14px, 5.74vmin, 62px); }
+.fighter-effect.heal { color: #88ffbe; }
+.fighter-effect.magic { color: #ead0ff; }
+.fighter-effect.block { color: #9beeff; }
+.fighter-effect.heavy { color: #ffe095; font-size: clamp(18px, 7.22vmin, 78px); }
+.impact-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: .9em;
+    height: .9em;
+    opacity: 0;
+    border: .065em solid var(--impact-color);
+    border-radius: 50%;
+    box-shadow: 0 0 .15em var(--impact-color);
+    pointer-events: none;
+    z-index: 2;
+}
+.magic-spark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(5px, 1.8vmin, 20px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f1dcff;
+    box-shadow: 0 0 20px 8px #a16bea;
+    pointer-events: none;
+}
+
+.battle-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 23dvh;
+    gap: calc(.5 * var(--space));
+    padding: calc(.7 * var(--space));
+    border: clamp(3px, .6vmin, 9px) solid #202020;
+    border-radius: clamp(6px, 1.4vmin, 18px);
+    background: linear-gradient(#606068, #505058) padding-box;
+    box-shadow: inset 0 0 0 clamp(4px, 1.15vmin, 15px) #484040;
+    isolation: isolate;
+}
+.battle-panel::before {
+    content: "";
+    position: absolute;
+    inset: clamp(2px, .45vmin, 6px);
+    z-index: -1;
+    border-radius: clamp(4px, 1.2vmin, 18px);
+    background: linear-gradient(#f8d868, #e8a038);
+}
+.battle-panel.with-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.message-panel, .moves {
+    border: clamp(2px, .6vmin, 9px) solid #56565e;
+    border-radius: clamp(4px, 1vmin, 16px);
+}
+.message-panel {
+    display: grid;
+    align-content: center;
+    gap: .25em;
+    min-width: 0;
+    padding: calc(.85 * var(--space)) var(--space);
+    background: #fff;
+    color: #474747;
+}
+.battle-message { margin: 0; overflow-wrap: anywhere; }
+.moves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25em;
+    background: #e8edf2;
+    padding: .2em;
+}
+.moves:empty { display: none; }
+.move-option {
+    background: #f8fafc;
+    border: 2px solid transparent;
+    border-radius: .2em;
+    padding: .15em .25em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.move-option:only-child { grid-column: 1 / -1; }
+.move-option strong, .move-detail { display: block; }
+.move-detail { color: #445368; font-size: max(10px, .72em); }
+.move-option.selected { background: #d5effb; border-color: #508cb5; }
+.experience-reward { display: none; }
+.with-experience .experience-reward { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; color: #285b8c; }
+.level-badge:empty { display: none; }
+.level-badge { padding: .1em .4em; border-radius: .2em; background: #ffdf79; color: #483a17; }
+
+@media (max-aspect-ratio: 1/1) {
+    .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    .fighter { display: grid; grid-row: 2; grid-template-rows: auto minmax(0, 1fr); }
+    .fighter-hud, .rival .fighter-hud { grid-row: 1; grid-column: 1; width: min(84%, 420px); }
+    .fighter.rival { grid-row: 1; }
+    .fighter:not(.rival) .fighter-scene { grid-row: 2; }
+    .rival .fighter-scene { --platform-lift: 0px; grid-column: 1; }
+    .battle-panel { min-height: 0; }
+    .battle-panel.with-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-height: 350px) {
+    .move-detail { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fighter-sprite, #PokeKoruCombat[data-phase="charging"] .rival .fighter-sprite,
+    #PokeKoruCombat[data-phase="drawing"] .draw-marker { animation: none; }
+    .health-fill, .health-trail.trailing { transition: none; }
+    .fighter-effect { transform: translateX(-50%); }
+}

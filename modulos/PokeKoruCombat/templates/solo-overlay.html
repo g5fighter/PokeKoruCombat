@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PokeKoruCombat</title>
+    <link rel="stylesheet" href="/overlay.css">
+    <script src="/overlay.js" defer></script>
+</head>
+<body>
+    <main id="PokeKoruCombat" hidden>
+        <svg class="arena-background" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="arena-sky" x2="0" y2="1">
+                    <stop stop-color="#fff"/>
+                    <stop offset=".42" stop-color="#b7f0ff"/>
+                    <stop offset=".51" stop-color="#88b8ff"/>
+                    <stop offset=".72" stop-color="#c1f4ff"/>
+                    <stop offset="1" stop-color="#4ba5ff"/>
+                </linearGradient>
+                <symbol id="fighter-hud-frame" viewBox="0 0 658.236 157.059">
+                    <path fill="#e0e0e0" d="M73.434 14.864H658.236V142.372H38.720Z"/>
+                    <path fill="#b8b8b8" d="M43.727 107.658H658.236V142.372H38.720Z M47.903 95.735H658.236V101.550H47.903Z M68.093 14.864H658.236V20.679H68.093Z"/>
+                    <path fill="#484848" d="M67.520 0H658.236V14.864H73.434L38.720 142.372H658.236V157.059H0L29.374 142.372Z"/>
+                </symbol>
+            </defs>
+            <rect width="1" height="1" fill="url(#arena-sky)"/>
+        </svg>
+        <div class="stage">
+            <section class="fighter">
+                <div class="fighter-hud">
+                    <svg class="fighter-hud-frame" viewBox="0 0 658.236 157.059" aria-hidden="true"><use href="#fighter-hud-frame"/></svg>
+                    <div class="fighter-heading"><strong class="fighter-name"></strong><span class="fighter-level"></span></div>
+                    <div class="health-line">
+                        <span aria-hidden="true">PS</span>
+                        <div class="meter health" role="meter" aria-label="PS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                            <span class="health-trail"></span><span class="health-fill"></span>
+                        </div>
+                    </div>
+                    <div class="meter experience" aria-hidden="true"><span class="experience-fill"></span></div>
+                </div>
+                <div class="fighter-scene">
+                    <svg class="platform" viewBox="-2 -2 1147.772 302.259" aria-hidden="true">
+                        <ellipse cx="571.886" cy="149.129" rx="571.886" ry="149.129" fill="#a998a2" stroke="#4b3028" stroke-width="4"/>
+                        <ellipse cx="571.886" cy="149.129" rx="546.639" ry="131.078" fill="#e8e0e7"/>
+                    </svg>
+                    <div class="avatar" aria-hidden="true">
+                        <span class="fighter-sprite">👤</span><span class="fighter-effect"></span><span class="draw-marker">▼</span>
+                    </div>
+                </div>
+            </section>
+            <section class="fighter rival">
+                <div class="fighter-hud">
+                    <svg class="fighter-hud-frame" viewBox="0 0 658.236 157.059" aria-hidden="true"><use href="#fighter-hud-frame"/></svg>
+                    <div class="fighter-heading"><strong class="fighter-name"></strong><span class="fighter-level"></span></div>
+                    <div class="health-line">
+                        <span aria-hidden="true">PS</span>
+                        <div class="meter health" role="meter" aria-label="PS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                            <span class="health-trail"></span><span class="health-fill"></span>
+                        </div>
+                    </div>
+                    <div class="meter experience" aria-hidden="true"><span class="experience-fill"></span></div>
+                </div>
+                <div class="fighter-scene">
+                    <svg class="platform" viewBox="-2 -2 666.998 167.798" aria-hidden="true">
+                        <ellipse cx="331.499" cy="81.899" rx="331.499" ry="81.899" fill="#a998a2" stroke="#4b3028" stroke-width="4"/>
+                        <ellipse cx="331.499" cy="81.899" rx="316.865" ry="71.986" fill="#e8e0e7"/>
+                    </svg>
+                    <div class="avatar" aria-hidden="true">
+                        <span class="fighter-sprite">🤖</span><span class="fighter-effect"></span><span class="draw-marker">▼</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <footer class="battle-panel">
+            <div class="message-panel">
+                <p class="battle-message"></p>
+                <div class="experience-reward"><strong class="experience-amount"></strong><span class="level-badge"></span></div>
+            </div>
+            <div class="moves" aria-label="Comandos del combate"></div>
+        </footer>
+    </main>
+</body>
+</html>
